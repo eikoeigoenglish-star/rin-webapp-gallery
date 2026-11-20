@@ -65,6 +65,15 @@ window.GALLERY_DATA = {
       url: "https://eikoeigoenglish-star.github.io/kyoto-kentei/"
     },
     {
+      id: "ipa-advanced-exam",
+      category: "certification",
+      order: 3,
+      icon: "💻",
+      title: "IPA高度試験対策",
+      description: "SC・プロフェッショナル試験の科目A-1、A-2、B対策",
+      url: "https://eikoeigoenglish-star.github.io/rin-ipa-exam/"
+    },
+    {
       id: "chain-burst",
       category: "game",
       order: 1,

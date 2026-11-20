@@ -1,75 +1,43 @@
 # Rin's Web Apps
 
-歴史・資格・ゲームのWebアプリを、夜景上空に浮かぶアクリル展示として一覧・起動するThree.jsベースの静的ギャラリーです。GitHub Pagesでそのまま公開でき、ビルドや外部APIは必要ありません。
+歴史・資格・ゲームのWebアプリを一覧表示する、静的なリンクポータルです。
+**シンプル表示のみ**に対応しています。リッチ表示、切替ボタン、Three.js/WebGLは廃止しました。
+GitHub Pagesでそのまま公開でき、ビルドや外部APIは必要ありません。
 
-## ローカルで確認する
+## 今回の変更
 
-`file://` で直接開くのではなく、プロジェクトのルートで簡易HTTPサーバーを起動してください。
+- CERTIFICATIONに **💻 IPA高度試験対策** を追加  
+  URL: https://eikoeigoenglish-star.github.io/rin-ipa-exam/
+- 画面右上の「シンプル／リッチ」切替ボタンを削除
+- 過去のリッチモード設定（`rinWebAppsViewMode`）を参照せず、常にシンプル画面を表示
+- リッチ表示専用のHTML、CSS、JavaScript、Three.jsファイルを削除
+- 既存のアプリへのリンク、表示順、配色、シンプル画面のレイアウトを維持
+
+## ローカルで確認
+
+`index.html` を直接開くこともできます。簡易HTTPサーバーで確認する場合はリポジトリ直下で次を実行します。
 
 ```bash
 python3 -m http.server 8000
 ```
 
-ブラウザで `http://localhost:8000/` を開きます。
+ブラウザで http://localhost:8000/ を開いてください。
 
-## GitHub Pagesで公開する
+## GitHub Pagesに公開
 
-1. このフォルダの中身を `rin-webapp-gallery` リポジトリのルートへ配置します。
-2. GitHubの **Settings → Pages** を開きます。
-3. **Deploy from a branch** を選び、`main` ブランチの `/ (root)` を指定します。
-4. 公開後、`https://<ユーザー名>.github.io/rin-webapp-gallery/` を開きます。
-
-すべての内部参照は相対パスなので、GitHub Pagesのサブディレクトリ配信に対応しています。
+ZIPを展開して出てくる **`index.html`、`style.css`、`apps.js`、`app.js`、`README.md`** を、既存リポジトリのルートに配置してください。
+GitHub の `Settings > Pages` で `Deploy from a branch`、`main`、`/(root)` を選択します。
 
 ## 新しいアプリを追加する
 
-編集する場所は **`apps.js` の `apps` 配列だけ**です。既存項目と同じ形で1件追加すると、該当カテゴリの末尾方向にアクリル板が自動生成されます。HTMLや `app.js` の変更は不要です。
+`apps.js` の `apps` 配列に、既存のエントリを参考に `id`、`category`、`order`、`icon`、`title`、`description`、`url` を追加します。
+表示順はカテゴリの `order`、カテゴリ内ではアプリの `order` の昇順です。
+リンクはすべて別タブで開きます。
 
-```js
-{
-  id: "my-new-app",
-  category: "history",
-  order: 5,
-  icon: "📜",
-  title: "新しいアプリ",
-  description: "1行の短い説明",
-  url: "https://example.github.io/my-new-app/"
-}
-```
+## ファイル構成
 
-新しいカテゴリを作る場合は、同じ `apps.js` の `categories` にカテゴリを追加し、その `id` をアプリ側の `category` に指定します。カテゴリ列・見出し・横ナビゲーションも自動生成されます。
-
-## データフィールド
-
-| フィールド | 内容 |
-|---|---|
-| `id` | アプリを一意に識別する文字列 |
-| `category` | `categories` に登録したカテゴリID |
-| `order` | カテゴリ内の表示順（小さい順） |
-| `icon` | アクリル板に表示する絵文字 |
-| `title` | アプリ名 |
-| `description` | 1行説明 |
-| `url` | `OPEN APPLICATION ↗` で開くURL |
-
-カテゴリは `id`（内部ID）、`label`（見出し）、`order`（列順）で管理します。
-
-## 操作
-
-- 板本体をクリック／タップ：選択して一時点灯
-- `OPEN APPLICATION ↗`：別タブでアプリを開く
-- 上下ドラッグ／スワイプ：同じカテゴリ内を移動
-- 左右ドラッグ／スワイプ：カテゴリ単位で移動
-- マウスホイール：上下移動（上回転で下の展示、下回転で上の展示）
-- 矢印キー：同一カテゴリの上下、カテゴリ間の左右移動
-- Tabキー：起動リンクへフォーカス
-
-WebGLの初期化に失敗しても、HTML製のアクリル板と各リンクはそのまま利用できます。
-
-## 構成
-
-- `index.html` — ページ骨格
-- `style.css` — アクリル表現、レスポンシブ、アクセシビリティ
-- `apps.js` — カテゴリとアプリの全データ
-- `app.js` — 自動生成、選択・ジェスチャー、Three.js夜景
-- `vendor/three.local.js` — Three.js r170（ローカル配信）
-- `vendor/THREE-LICENSE.txt` — Three.jsライセンス
+- `index.html`: ページ骨格
+- `style.css`: シンプル表示のデザイン
+- `apps.js`: カテゴリとアプリのデータ
+- `app.js`: シンプル一覧の生成
+- `README.md`: この説明
