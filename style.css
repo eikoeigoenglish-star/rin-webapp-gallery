@@ -37,9 +37,12 @@ body {
 .simple-link-metadata { display: block; font-size: .73rem; color: #a7a5b1; line-height: 1.5; overflow-wrap: anywhere; }
 .simple-link-metadata[hidden] { display: none; }
 .simple-link-metadata-warning { color: #d4b08b; }
-.simple-app-featured { border-color: #79603b; background: linear-gradient(110deg,#292521,#1e2026 62%); min-height: 86px; padding-top: 15px; padding-bottom: 15px; }
+/* Featured remains bigger, but uses neutral colors until hovered/focused. */
+.simple-app-featured { min-height: 86px; padding-top: 15px; padding-bottom: 15px; }
 .simple-app-featured .simple-link-icon { font-size: 1.65rem; }
-.simple-app-featured .simple-link-title { color: #f3d79b; font-size: 1.06rem; }
+.simple-app-featured .simple-link-title { font-size: 1.06rem; }
+.simple-app-featured:hover .simple-link-title,
+.simple-app-featured:focus-visible .simple-link-title { color: #e0c78f; }
 .simple-link-description { font-size: .78rem; color: #b8b4b2; line-height: 1.5; }
 .catalog-footnote { margin: 34px 0 0; border-top: 1px solid #2c2e37; padding-top: 14px; color: #85848d; font-size: .72rem; line-height: 1.65; }
 .catalog-footnote[hidden] { display: none; }
