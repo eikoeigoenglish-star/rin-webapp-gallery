@@ -57,6 +57,11 @@
         metadata.dataset.repo = app.repo || "";
         metadata.hidden = true;
         detail.append(metadata);
+        const studyStats = document.createElement("span");
+        studyStats.className = "simple-link-study-stats";
+        studyStats.dataset.repo = app.repo || "";
+        studyStats.hidden = true;
+        detail.append(studyStats);
 
         const arrow = document.createElement("span");
         arrow.className = "simple-link-arrow";
@@ -99,12 +104,17 @@
       }
       metadata.hidden = false;
     });
+    document.querySelectorAll(".simple-link-study-stats[data-repo]").forEach(stats => {
+      const item = apps.get(stats.dataset.repo);
+      if (!item || !Number.isSafeInteger(item.questionCount) || item.questionCount < 1) return;
+      const count = new Intl.NumberFormat("ja-JP").format(item.questionCount);
+      stats.textContent = `${count}問収録${item.coverage ? " · " + item.coverage : ""}`;
+      stats.hidden = false;
+    });
     const collected = formatJapanDate(catalog.collectedAt);
     const footnote = document.getElementById("catalog-last-checked");
     if (footnote && collected) {
-      const ageDays = (Date.now() - new Date(catalog.collectedAt).getTime()) / 86400000;
-      const stale = Number.isFinite(ageDays) && ageDays > 3;
-      footnote.textContent = `GitHub更新情報の取得日：${collected}（JST）${stale ? " · 取得から3日以上経過" : ""} · 表示日はコミット日であり、教材内容の鮮度や公開日とは異なります。`;
+      footnote.textContent = `GitHub更新情報の取得日：${collected}（JST） · 表示日はコミット日であり、教材内容の鮮度や公開日とは異なります。`;
       footnote.hidden = false;
     }
   }
@@ -119,8 +129,18 @@
   }
 
   buildSimpleGallery();
-  fetch("./data/catalog.json", { cache: "no-store" })
-    .then(response => { if (!response.ok) throw new Error(`Catalog HTTP ${response.status}`); return response.json(); })
+  // GitHub Actions-generated commits made with GITHUB_TOKEN may not trigger
+  // a GitHub Pages rebuild. Read the raw repository catalog first, then fall
+  // back to the Pages-served copy when cross-origin fetch is unavailable.
+  const rawCatalog = "https://raw.githubusercontent.com/eikoeigoenglish-star/rin-webapp-gallery/main/data/catalog.json";
+  function loadCatalog(url) {
+    return fetch(url, { cache: "no-store" }).then(response => {
+      if (!response.ok) throw new Error(`Catalog HTTP ${response.status}`);
+      return response.json();
+    });
+  }
+  loadCatalog(rawCatalog)
+    .catch(() => loadCatalog("./data/catalog.json"))
     .then(applyCatalog)
     .catch(() => {
       const footnote = document.getElementById("catalog-last-checked");

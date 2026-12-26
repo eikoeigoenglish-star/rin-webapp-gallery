@@ -55,3 +55,7 @@ body {
   .simple-link-title { font-size: .94rem; }
 }
 @media (prefers-reduced-motion: reduce) { .simple-app-link { transition: none; } }
+
+/* Study dataset scope: shown only when verified metadata exists. */
+.simple-link-study-stats { color: #bfb8a9; font-size: .75rem; line-height: 1.5; overflow-wrap: anywhere; }
+.simple-link-study-stats[hidden] { display: none; }
